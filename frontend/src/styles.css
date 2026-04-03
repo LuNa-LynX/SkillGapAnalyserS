@@ -1,0 +1,78 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  @apply bg-slate-950 text-slate-100;
+}
+
+.card {
+  @apply bg-slate-900/60 border border-slate-800 rounded-2xl p-4 shadow-sm;
+}
+
+.btn {
+  @apply px-4 py-2 rounded-xl bg-slate-200 text-slate-950 font-semibold active:scale-[0.99] disabled:opacity-50 disabled:cursor-not-allowed;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 rounded-xl bg-slate-800 text-slate-100 border border-slate-700 active:scale-[0.99];
+}
+
+.input {
+  @apply w-full rounded-xl bg-slate-900 border border-slate-700 px-3 py-2 outline-none focus:ring-2 focus:ring-slate-500;
+}
+
+.badge {
+  @apply inline-flex items-center gap-2 rounded-full bg-slate-800 border border-slate-700 px-3 py-1 text-sm;
+}
+
+/* Resume Print Styles */
+@media print {
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+  body, html {
+    background-color: white !important;
+    margin: 0;
+    padding: 0;
+  }
+  
+  /* Aggressively hide all interactive and navigation elements */
+  nav, header, .no-print, button, form, input, textarea {
+    display: none !important;
+  }
+
+  /* Reset layout constraints from the React app shell */
+  #root, main, div {
+    display: block !important;
+    width: 100% !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    background: transparent !important;
+  }
+
+  /* Make the exact resume element full page */
+  .print-area {
+    width: 100% !important;
+    max-width: 210mm !important;
+    margin: 0 auto !important;
+    padding: 15mm !important;
+    box-shadow: none !important;
+    background: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    border: none !important;
+  }
+
+  .print-area * {
+    color: black !important;
+  }
+}
